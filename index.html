@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harmony · Music Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+   
+      <div class="brand">
+        <i class="fa-solid fa-circle-nodes"></i>
+        <h2>Harmony</h2>
+      </div>
+      <ul class="menu">
+        <li id="homeBtn" class="active"><i class="fa-solid fa-house"></i><span>Home</span></li>
+        <li id="libraryBtn"><i class="fa-solid fa-book"></i><span>Your Library</span></li>
+        <li id="likedBtn"><i class="fa-solid fa-heart"></i><span>Liked Songs</span></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="top-bar">
+        <button class="sidebar-toggle" onclick="toggleSidebarNow()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search for songs, artists...">
+        </div>
+        <button id="themeBtn"><i class="fa-solid fa-moon"></i><span>Dark Mode</span></button>
+      </div>
+
+      <div class="welcome">
+        <h1>🎵 Welcome to Harmony</h1>
+        <p>Your personal music space.</p>
+      </div>
+
+      <div id="searchResults"></div>
+
+      <section id="homePage" class="page active-page">
+        <div class="player-card">
+          <div class="cover-container">
+            <img id="cover" src="images/hum.jpg" alt="Album Cover">
+            <div class="shine"></div>
+            <button id="likeCurrentSong" class="like-current"><i class="fa-regular fa-heart"></i></button>
+          </div>
+
+          <div class="song-info">
+            <h2 id="title">Hum</h2>
+            <p id="artist">Artist</p>
+          </div>
+
+          <div class="progress-container">
+            <span id="currentTime">0:00</span>
+            <input type="range" id="progress" min="0" max="100" value="0">
+            <span id="duration">0:00</span>
+          </div>
+
+          <div class="controls">
+            <button id="loopBtn" class="loop-btn" title="Loop: Off"><i class="fa-solid fa-repeat"></i></button>
+            <button id="prev"><i class="fa-solid fa-backward"></i></button>
+            <button id="play"><i class="fa-solid fa-play"></i></button>
+            <button id="next"><i class="fa-solid fa-forward"></i></button>
+          </div>
+
+          <div class="volume">
+            <i class="fa-solid fa-volume-high"></i>
+            <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+          </div>
+        </div>
+
+        <div class="playlist">
+          <h2>Your Playlist</h2>
+          <ul id="playlist"></ul>
+        </div>
+      </section>
+
+      <section id="libraryPage" class="page">
+        <h2>📚 Your Library</h2>
+        <div class="library-list">
+          <p>Total Songs: <strong id="totalSongs">20</strong></p>
+          <ul id="libraryList"></ul>
+        </div>
+      </section>
+
+      <section id="likedPage" class="page">
+        <h2>❤️ Liked Songs</h2>
+        <div id="likedSongs"><p>No liked songs yet.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <audio id="audio"></audio>
+
+  <footer>
+    <p>© 2026 Harmony Player · Designed by <strong>Atiqa Kamran</strong></p>
+  </footer>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
